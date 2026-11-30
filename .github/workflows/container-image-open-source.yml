@@ -79,25 +79,53 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ env.SELECTED_VERSION }}
           sudo podman rmi localhost/bootc-raw:latest
 
-      - name: Apply tags and push final chunked image
+      - name: Push final chunked image
+        id: push
         run: |
           REGISTRY_IMAGE="${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}"
-          PRIMARY_TAG="${{ env.SELECTED_VERSION }}"
-          PRIMARY_IMAGE="${REGISTRY_IMAGE}:${PRIMARY_TAG}"
+          BUILD_TAG="${{ steps.meta.outputs.version }}.${{ steps.meta.outputs.date }}"
 
           sudo skopeo copy \
-            containers-storage:${PRIMARY_IMAGE} \
-            docker://${PRIMARY_IMAGE}
+            --digestfile "${RUNNER_TEMP}/digest" \
+            containers-storage:${REGISTRY_IMAGE}:${{ env.SELECTED_VERSION }} \
+            docker://${REGISTRY_IMAGE}:${BUILD_TAG}
 
-          for TAG in "${{ steps.meta.outputs.version }}.${{ steps.meta.outputs.date }}" \
+          echo "digest=$(cat "${RUNNER_TEMP}/digest")" >> $GITHUB_OUTPUT
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v4.1.4
+        with:
+          cosign-release: 'v3.1.6'
+
+      - name: Sign image with cosign
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          IMAGE_REF: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ steps.push.outputs.digest }}
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | cosign login ghcr.io \
+            -u "${{ github.actor }}" --password-stdin
+          cosign sign --yes \
+            --new-bundle-format=false \
+            --use-signing-config=false \
+            --key env://COSIGN_PRIVATE_KEY \
+            "$IMAGE_REF"
+          cosign verify --new-bundle-format=false \
+            --key pki/cosign/cosign.pub "$IMAGE_REF" > /dev/null
+
+      - name: Apply tags to the signed image
+        run: |
+          REGISTRY_IMAGE="${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}"
+
+          for TAG in "${{ env.SELECTED_VERSION }}" \
                      "${{ steps.meta.outputs.short_sha }}" \
                      "${{ steps.meta.outputs.channel }}" \
                      "${{ github.sha }}" \
                      "${{ steps.meta.outputs.kernel_version }}"; do
-            
-            [ -z "$TAG" ] || [ "$TAG" = "$PRIMARY_TAG" ] && continue
-            
-            sudo skopeo copy \
-              docker://${PRIMARY_IMAGE} \
+
+            [ -z "$TAG" ] && continue
+
+            sudo skopeo copy --preserve-digests \
+              docker://${REGISTRY_IMAGE}@${{ steps.push.outputs.digest }} \
               docker://${REGISTRY_IMAGE}:${TAG}
           done

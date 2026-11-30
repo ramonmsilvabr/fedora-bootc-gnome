@@ -71,6 +71,10 @@ RUN --mount=type=bind,source=.,target=/context \
         cp -r /context/.actions/* ./pki/; \
         bash ./pki/sign-kmods.sh; \
     fi'
+# Verify the signature of published images (cosign)
+COPY /pki/cosign/cosign.pub /etc/pki/containers/ramonmsilvabr.pub
+COPY /pki/cosign/policy.json /etc/containers/policy.json
+COPY /pki/cosign/ramonmsilvabr.yaml /etc/containers/registries.d/ramonmsilvabr.yaml
 # Generate distro OS Release
 ARG BUILD_DATE=unknown
 ARG IMAGE_VERSION

@@ -38,6 +38,10 @@ RUN mv -v ./flatpak-repo-config.sh /usr/libexec/ && \
     mv -v ./flatpak-preinstall.service /usr/lib/systemd/system/ && \
     systemctl enable flatpak-repo-config.service && \
     systemctl enable flatpak-preinstall.service
+# Verify the signature of published images (cosign)
+COPY /pki/cosign/cosign.pub /etc/pki/containers/ramonmsilvabr.pub
+COPY /pki/cosign/policy.json /etc/containers/policy.json
+COPY /pki/cosign/ramonmsilvabr.yaml /etc/containers/registries.d/ramonmsilvabr.yaml
 # Generate distro OS Release
 ARG BUILD_DATE=unknown
 ARG IMAGE_VERSION
