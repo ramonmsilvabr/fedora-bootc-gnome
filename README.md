@@ -28,7 +28,7 @@ Possibilitar o uso do Fedora Linux sem se basear na distribuição oficial, com 
 
 As imagens publicadas são assinadas com [cosign](https://github.com/sigstore/cosign). O par de chaves **não é gerado no repositório** nem pelo workflow: ele é criado localmente, em um diretório fora do clone.
 
-- Somente a chave pública é versionada, em `pki/cosign.pub`.
+- Somente a chave pública é versionada, em `pki/cosign/cosign.pub`.
 - A chave privada fica no secret `COSIGN_PRIVATE_KEY`.
 - A senha da chave fica no secret `COSIGN_PASSWORD`.
 
@@ -38,7 +38,7 @@ Para usar este repositório como template, gere o seu próprio par e ajuste os e
 mkdir -p -m 700 ~/cosign-keys
 cd ~/cosign-keys
 cosign generate-key-pair
-cp cosign.pub /caminho/para/fedora-bootc-gnome/pki/cosign.pub
+cp cosign.pub /caminho/para/fedora-bootc-gnome/pki/cosign/cosign.pub
 gh secret set COSIGN_PRIVATE_KEY -R usuario/repositorio < cosign.key
 gh secret set COSIGN_PASSWORD -R usuario/repositorio
 ```
