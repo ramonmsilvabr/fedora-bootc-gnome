@@ -50,8 +50,7 @@ RUN glib-compile-schemas /usr/local/share/glib-2.0/schemas
 # Essential Packages
 RUN grep -v '^#' ./rpms-essentials.list | tr '\n' ' ' | xargs dnf install -y --setopt=install_weak_deps=False && \
     mkdir -p /etc/plymouth && \
-    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf && \
-    dnf upgrade -y --enablerepo=updates-testing --refresh --advisory=FEDORA-2026-fb831eabaa
+    mv -v ./plymouthd.conf /etc/plymouth/plymouthd.conf
 # Essential Flatpaks
 RUN mv -v ./flatpak-repo-config.sh /usr/libexec/ && \
     chmod +x /usr/libexec/flatpak-repo-config.sh && \
