@@ -16,14 +16,6 @@ Possibilitar o uso do Fedora Linux sem se basear na distribuição oficial, com 
 - Drivers: Open Source pelo Mesa3D e NVIDIA
 - Módulos carregados: **ntsync**,**nvidia**
 
-## Flatpaks
-
-- Remove o remoto Fedora uma vez após a instalação
-- Instala o repositório do [Flathub](https://flathub.org/).
-- Apenas dois flatpaks são inclusos:
-    - **Mozilla Firefox**: Permite navegar na Web para fazer as instalações
-    - **Save Desktop**: Restaura todos os outros apps.
-
 # Assinatura das imagens
 
 As imagens publicadas são assinadas com [cosign](https://github.com/sigstore/cosign). O par de chaves **não é gerado no repositório** nem pelo workflow: ele é criado localmente, em um diretório fora do clone.
@@ -42,6 +34,18 @@ cp cosign.pub /caminho/para/fedora-bootc-gnome/pki/cosign/cosign.pub
 gh secret set COSIGN_PRIVATE_KEY -R usuario/repositorio < cosign.key
 gh secret set COSIGN_PASSWORD -R usuario/repositorio
 ```
+
+# Pacotes
+
+## Flatpaks
+
+- Remove o remoto Fedora uma vez após a instalação
+- Instala o repositório do [Flathub](https://flathub.org/).
+- Apenas dois flatpaks são inclusos:
+    - **Mozilla Firefox**: Permite navegar na Web para fazer as instalações
+    - **Save Desktop**: Restaura todos os outros apps.
+
+
 
 # Instalação
 
