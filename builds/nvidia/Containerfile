@@ -39,7 +39,7 @@ RUN dnf config-manager addrepo -y --from-repofile=https://negativo17.org/repos/f
     dnf install -y ./kmod-nvidia*.rpm && \
     grep -v '^#' ./rpms-nvidia-support.list | tr '\n' ' ' | xargs dnf install -y && \
     grep -v '^#' ./rpms-nvidia-container.list | tr '\n' ' ' | xargs dnf install -y --nogpgcheck && \
-    mv -v ./nvidia.conf /usr/lib/modprobe.d/ &&
+    mv -v ./nvidia.conf /usr/lib/modprobe.d/ && \
     mv -v ./nvidia-powerd-restart-at-resume.service /usr/lib/systemd/system/ && \
     systemctl enable nvidia-powerd-restart-at-resume.service
 # Desktop environment and related tools
