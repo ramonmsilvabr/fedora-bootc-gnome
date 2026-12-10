@@ -1,0 +1,12 @@
+[Unit]
+Description=Restart powerd daemon after resuming from suspend
+After=suspend.target hibernate.target suspend-then-hibernate.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/sleep 15
+ExecStart=/usr/bin/systemctl try-restart nvidia-powerd.service
+
+[Install]
+WantedBy=suspend.target hibernate.target suspend-then-hibernate.target
