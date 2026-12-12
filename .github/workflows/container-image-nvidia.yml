@@ -3,7 +3,6 @@ name: nvidia build
 on:
   schedule:
     - cron: '0 0 * * *'
-      timezone: 'America/Sao_Paulo'
   workflow_dispatch:
     inputs:
       fedora_version:
