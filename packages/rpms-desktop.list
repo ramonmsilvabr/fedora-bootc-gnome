@@ -28,5 +28,6 @@ wl-clipboard
 malcontent-control
 cifs-utils
 gamemode
+libcanberra-backend-pulse
 papers-previewer
 papers-nautilus
