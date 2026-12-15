@@ -5,6 +5,7 @@ alsa-sof-firmware
 mesa-dri-drivers
 mesa-vulkan-drivers
 mesa-libGL
+mesa-libOpenCL
 pipewire-plugin-libcamera
 pipewire-jack-audio-connection-kit
 # Codecs and multimedia
