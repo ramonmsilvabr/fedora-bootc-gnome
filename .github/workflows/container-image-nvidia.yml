@@ -1,8 +1,6 @@
 name: nvidia build
 
 on:
-  # schedule:
-  #  - cron: '48 3 * * *'
   workflow_dispatch:
     inputs:
       fedora_version:

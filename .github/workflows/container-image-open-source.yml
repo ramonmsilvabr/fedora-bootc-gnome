@@ -1,8 +1,6 @@
 name: open source build
 
 on:
-  schedule:
-    - cron: '42 5 * * *'
   workflow_dispatch:
     inputs:
       fedora_version:
