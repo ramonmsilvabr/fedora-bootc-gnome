@@ -24,6 +24,9 @@ snapper
 # Performance
 tuned
 tuned-ppd
+intel-lpmd
+thermald
+mcelog
 # Kernel tools
 audit
 kernel-tools
