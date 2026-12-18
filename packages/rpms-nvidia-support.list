@@ -2,5 +2,6 @@
 nvidia-driver
 nvidia-settings
 nvidia-driver-cuda
+nvidia-modprobe
 # Suporte a Video Decode e Encode
 libva-nvidia-driver
